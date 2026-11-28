@@ -1,4 +1,4 @@
-/* Hero 3D scene: a cut-out portrait floating in space with glossy objects around it,
+/* Hero 3D scene: Gamal’s original portfolio portrait floating in space with glossy objects around it,
    one per thing he actually works with. Pointer parallax, objects that dodge the cursor
    and spring back, hover labels, click spins with confetti, a phone that changes screen,
    and everything drifts apart as the hero scrolls away. */
@@ -118,32 +118,20 @@
     c.width = cw; c.height = ch;
     var x = c.getContext("2d");
     x.drawImage(photo, 0, 0, cw, ch);
-    var data = x.getImageData(0, 0, cw, ch), d = data.data;
-    var fade = Math.max(10, Math.round(ch * 0.17));
-    for (var py = 0; py < ch; py++) {
-      for (var px = 0; px < cw; px++) {
-        var i = (py * cw + px) * 4;
-        var dmin = 255 - Math.min(d[i], d[i + 1], d[i + 2]);
-        var a = dmin <= 6 ? 0 : dmin >= 30 ? 1 : (dmin - 6) / 24;
-        if (a > 0 && py > ch - fade) { var k = (ch - py) / fade; a *= k * k * (3 - 2 * k); }
-        d[i + 3] = Math.round(a * 255);
-      }
-    }
-    x.putImageData(data, 0, 0);
     var texture = tex(c);
     var aspect = cw / ch;
     portraitTarget.h = 5.2;
     portraitTarget.w = 5.2 * aspect;
     portraitMesh = new T.Mesh(
       new T.PlaneGeometry(portraitTarget.w, portraitTarget.h),
-      new T.MeshBasicMaterial({ map: texture, transparent: true, alphaTest: .35, depthWrite: true })
+      new T.MeshBasicMaterial({ map: texture })
     );
     portrait.add(portraitMesh);
-    // soft shadow behind, so the cut-out sits in the space
+    // soft shadow behind the original rectangular portrait
     var sc = document.createElement("canvas"); sc.width = 256; sc.height = 256;
     var sx = sc.getContext("2d");
     var rg = sx.createRadialGradient(128, 128, 10, 128, 128, 126);
-    rg.addColorStop(0, "rgba(14,27,44,.34)"); rg.addColorStop(1, "rgba(14,27,44,0)");
+    rg.addColorStop(0, "rgba(14,27,44,.24)"); rg.addColorStop(1, "rgba(14,27,44,0)");
     sx.fillStyle = rg; sx.fillRect(0, 0, 256, 256);
     var shadow = new T.Mesh(new T.PlaneGeometry(portraitTarget.w * .95, portraitTarget.h * .95),
       new T.MeshBasicMaterial({ map: tex(sc), transparent: true, depthWrite: false }));
@@ -151,7 +139,7 @@
     portrait.add(shadow);
     if (reduce) render(0);
   };
-  photo.src = "assets/professional.png";
+  photo.src = "assets/professional.jpg";
 
   /* ------------------------------------------------------------------ objects */
   var pickables = [], objects = [];
