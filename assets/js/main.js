@@ -65,7 +65,7 @@
         ? name.split(" ").map((w) => `<span class="ch"><span>${esc(w)}</span></span>`).join(" ")
         : [...name].map((c) => c === " " ? " " : `<span class="ch"><span>${esc(c)}</span></span>`).join("");
       return `<article class="project" data-id="${esc(p.id)}">
-        <div class="project__visual" style="background:${p.bg}"><span class="project__word" aria-hidden="true">${esc(p.name.en)}</span><div class="project__phones">${devices}</div></div>
+        <div class="project__visual" style="background:${p.bg}"><span class="project__word" aria-hidden="true">${esc(p.name.en)}</span><div class="project__phones project__phones--${p.id}">${devices}</div></div>
         <div class="project__body">
           <span class="project__tag">${esc(p.tag[lang])}</span>
           <h3 class="project__name" aria-label="${esc(name)}">${split}</h3>
@@ -120,7 +120,7 @@
       const S = window.SCREENS;
       scene3d = window.HeroScene.create($("#sceneStage"), {
         photo: window.PHOTO,
-        screens: [S["eco-home"], S["eco-map"], S["eco-rewards"], S["eco-stats"]],
+        screens: [S["eco-splash"], S["eco-home"], S["eco-stats"]],
         tip: $("#sceneTip"), reduced,
         label: (k) => tr("tip." + k)
       });
