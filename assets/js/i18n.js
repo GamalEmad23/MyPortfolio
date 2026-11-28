@@ -55,6 +55,7 @@ window.I18N_AR = {
  "about.lang1": "العربي · لغة أم",
  "about.lang2": "الإنجليزي · محادثة",
  "about.cap": "مصر",
+ "contact.mailK": "الإيميل",
  "contact.k": "تواصل",
  "contact.t1": "يلا نبني",
  "contact.t2": "حاجة مع بعض.",
