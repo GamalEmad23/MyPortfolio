@@ -90,6 +90,7 @@ html.mood-scrap body { background: #EFE8D8; }
 .sb-tape--l, .sb-tape--r { left: auto; top: -12px; width: 120px; transform: rotate(-35deg); } .sb-tape--l { left: -30px; } .sb-tape--r { right: -30px; transform: rotate(35deg); }
 .sb-page__shots { position: relative; display: flex; justify-content: center; align-items: center; min-height: 380px; }
 .sb-pol--s { width: 40%; padding: 8px 8px 26px; margin-inline: -5%; }
+.sb-page__shots--4 .sb-pol--s { width: 30%; margin-inline: -3.5%; }
 .sb-pol--s:nth-child(2) { z-index: 1; margin-top: -40px; }
 .sb-pol--s img { aspect-ratio: 9 / 19; object-fit: cover; object-position: top; width: 100%; }
 .sb-pol--s .sb-tape { width: 60px; height: 20px; top: -10px; }
