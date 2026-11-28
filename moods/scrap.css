@@ -64,10 +64,9 @@ html.mood-scrap body { background: #EFE8D8; }
 .sb-ticket--alt { background: var(--n1); }
 .sb-ticket--wa { background: #BFE3C6; }
 .sb-facts { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 30px; }
-.sb-sticky { width: 150px; min-height: 120px; padding: 14px; background: var(--c); color: var(--ink); transform: rotate(var(--r)); box-shadow: 0 14px 20px -12px rgba(0, 0, 0, .5); cursor: grab; touch-action: none; user-select: none; }
+.sb-sticky { width: 150px; min-height: 120px; padding: 14px; background: var(--c); color: var(--ink); transform: rotate(var(--r)); box-shadow: 0 14px 20px -12px rgba(0, 0, 0, .5); }
 .sb-sticky b { display: block; font: 800 2rem/1 var(--disp); }
 .sb-sticky span { font: 400 1.05rem/1.2 var(--note); }
-[data-drag].is-held { cursor: grabbing; z-index: 5; box-shadow: 0 30px 40px -16px rgba(0, 0, 0, .5); }
 .sb-strip { overflow: hidden; background: var(--olive); color: #F8F4EA; padding: 14px 0; transform: rotate(-1.2deg); margin: 0 -2%; direction: ltr; }
 .sb-strip > div { display: flex; gap: 22px; width: max-content; font: 700 1.5rem/1 var(--hand); white-space: nowrap; }
 .sb-strip i { color: var(--wheat); font-style: normal; }
@@ -79,7 +78,6 @@ html.mood-scrap body { background: #EFE8D8; }
 .sb-h2 { margin: 0; font: 800 clamp(2rem, 4.4vw, 3.2rem)/1.1 var(--disp); }
 .sb-head p { margin: 0; color: var(--muted); }
 .sb-labeltape { display: inline-block; padding: 6px 18px; background: var(--ink); color: var(--paper); transform: rotate(-1.5deg); box-shadow: 4px 4px 0 var(--wheat); }
-.sb-hint { font: 400 1.1rem var(--note) !important; }
 .sb-arrow { position: absolute; right: -90px; bottom: -10px; width: 90px; color: var(--olive); }
 .sb-h3 { font: 700 2rem/1 var(--hand); margin: 60px 0 20px; }
 
@@ -132,7 +130,7 @@ html.mood-scrap body { background: #EFE8D8; }
 
 /* skills notes */
 .sb-notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px 28px; }
-.sb-note { position: relative; padding: 30px 22px 22px; min-height: 230px; background: var(--c); transform: rotate(var(--r)); box-shadow: 0 18px 24px -16px rgba(0, 0, 0, .45); cursor: grab; touch-action: none; user-select: none; }
+.sb-note { position: relative; padding: 30px 22px 22px; min-height: 230px; background: var(--c); transform: rotate(var(--r)); box-shadow: 0 18px 24px -16px rgba(0, 0, 0, .45); }
 .sb-note h3 { margin: 0 0 10px; font: 800 1.45rem/1 var(--disp); }
 .sb-note ul { margin: 0; padding: 0; list-style: none; font: 400 1.12rem/1.45 var(--note); }
 .sb-note li::before { content: "– "; }
