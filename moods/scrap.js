@@ -31,7 +31,7 @@
     const others = C.others.items.map((o, i) => `<div class="sb-index sb-drop" style="--r:${rot(i + 2)}deg"><b>${e(o.name)}</b><p>${e(t(o.k))}</p>${o.href ? `<a href="${e(o.href)}" target="_blank" rel="noopener">${e(o.linkKey ? t(o.linkKey) : o.link)}</a>` : ""}</div>`).join("");
     const exp = C.experience.items.map((x) => `<li><div class="sb-rc__row"><b>${e(t(x.t))}</b><i></i><span>${e(x.dateKey ? t(x.dateKey) : x.date)}</span></div>
       <em>${e(x.placeText || t(x.place))}</em><ul>${x.points.map((k) => `<li>${e(t(k))}</li>`).join("")}</ul></li>`).join("");
-    const notes = C.skills.groups.map((g, i) => `<div class="sb-note sb-drop" data-drag style="--r:${rot(i, 4)}deg;--c:var(--n${i % 3})"><i class="sb-pin"></i><h3>${e(t(g.t))}</h3><ul>${g.tags.map((x) => `<li>${e(x)}</li>`).join("")}</ul></div>`).join("");
+    const notes = C.skills.groups.map((g, i) => `<div class="sb-note sb-drop" style="--r:${rot(i, 4)}deg;--c:var(--n${i % 3})"><i class="sb-pin"></i><h3>${e(t(g.t))}</h3><ul>${g.tags.map((x) => `<li>${e(x)}</li>`).join("")}</ul></div>`).join("");
 
     root.innerHTML = `
     <header class="sb-top">
@@ -57,7 +57,7 @@
           <p class="sb-lead">${C.hero.title.map((k, i) => i === 1 ? `<mark>${e(t(k))}</mark>` : e(t(k))).join(" ")}</p>
           <p class="sb-sub">${e(t(C.hero.sub))}</p>
           <div class="sb-tickets"><a class="sb-ticket" href="#sb-projects">${e(t(C.hero.cta1))} →</a><a class="sb-ticket sb-ticket--alt" href="#sb-contact">${e(t(C.hero.cta2))}</a></div>
-          <div class="sb-facts">${C.facts.map((f, i) => `<div class="sb-sticky" data-drag style="--r:${[-5, 3, -2][i]}deg;--c:var(--n${i})"><b>${e(f.v)}${f.sup ? `<sup>${f.sup}</sup>` : ""}${f.suf || ""}</b><span>${e(t(f.k))}</span></div>`).join("")}</div>
+          <div class="sb-facts">${C.facts.map((f, i) => `<div class="sb-sticky" style="--r:${[-5, 3, -2][i]}deg;--c:var(--n${i})"><b>${e(f.v)}${f.sup ? `<sup>${f.sup}</sup>` : ""}${f.suf || ""}</b><span>${e(t(f.k))}</span></div>`).join("")}</div>
         </div>
       </div>
       <div class="sb-strip"><div>${C.stack.concat(C.stack).map((x) => `<span>${e(x)}</span>`).join("<i>✦</i>")}</div></div>
@@ -97,7 +97,7 @@
 
     <section class="sb-sec" id="sb-skills">
       <div class="sb-wrap">
-        <header class="sb-head"><span class="sb-hand">${e(t(C.skills.k))}</span><h2 class="sb-h2"><span class="sb-labeltape">${e(t(C.skills.title))}</span></h2><p class="sb-hint">${S.lang === "ar" ? "اسحب الورق" : "drag the notes around"} ↯</p></header>
+        <header class="sb-head"><span class="sb-hand">${e(t(C.skills.k))}</span><h2 class="sb-h2"><span class="sb-labeltape">${e(t(C.skills.title))}</span></h2></header>
         <div class="sb-notes">${notes}</div>
       </div>
     </section>
@@ -140,18 +140,6 @@
       if (window.__lenis) window.__lenis.scrollTo(el, { offset: -10 }); else el.scrollIntoView({ behavior: "smooth" });
     }));
 
-    // sticky notes can be picked up and moved
-    root.querySelectorAll("[data-drag]").forEach((n) => {
-      let sx = 0, sy = 0, ox = 0, oy = 0, on = false;
-      n.addEventListener("pointerdown", (ev) => { on = true; sx = ev.clientX; sy = ev.clientY; ox = +n.dataset.x || 0; oy = +n.dataset.y || 0; n.setPointerCapture(ev.pointerId); n.classList.add("is-held"); });
-      n.addEventListener("pointermove", (ev) => {
-        if (!on) return;
-        const x = ox + ev.clientX - sx, y = oy + ev.clientY - sy;
-        n.dataset.x = x; n.dataset.y = y; n.style.translate = `${x}px ${y}px`;
-      });
-      const up = () => { on = false; n.classList.remove("is-held"); };
-      n.addEventListener("pointerup", up); n.addEventListener("pointercancel", up);
-    });
 
     if (!S.canAnimate) return;
     // things drop onto the page a little crooked, then settle
