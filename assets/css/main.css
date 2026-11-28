@@ -338,3 +338,4 @@ html.in-mood body > :not(#mood, .hr, .hr-scan, .cv-modal, script) { display: non
 
 /* real app screenshots: 720x1484 */
 .project__phones--ecocycle .device__screens, .project__phones--ecocycle .device img, .project__phones--ml .device__screens, .project__phones--ml .device img { aspect-ratio: 9 / 18.55; }
+.project__phones--ecocycle .device::before, .project__phones--ml .device::before { display: none; }
