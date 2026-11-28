@@ -2,6 +2,7 @@
 window.I18N_AR = {
  "nav.projects": "الأعمال",
  "nav.experience": "الخبرة",
+ "nav.certs": "الشهادات",
  "nav.skills": "المهارات",
  "nav.about": "عني",
  "nav.contact": "تواصل",
