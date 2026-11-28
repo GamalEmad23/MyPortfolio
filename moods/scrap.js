@@ -38,7 +38,7 @@
       <nav class="sb-nav">
         <a class="sb-brand" href="#sb-hero">Gamal <span>${SPARK}</span></a>
         <div class="sb-links">${C.nav.map(([id, k]) => `<a href="#sb-${id}">${e(t(k))}</a>`).join("")}</div>
-        <div class="sb-actions"><button class="sb-lang" type="button">${S.lang === "ar" ? "EN" : "ع"}</button></div>
+        <div class="sb-actions"><a class="sb-dlcv" href="assets/Gamal_Emad_Flutter_Developer_CV.pdf" download="Gamal_Emad_Flutter_Developer_CV.pdf">${S.lang === "ar" ? "حمّل السيرة" : "Download CV"}</a><button class="sb-lang" type="button">${S.lang === "ar" ? "EN" : "ع"}</button></div>
       </nav>
       <div class="sb-mast">
         <span class="sb-year">2026</span>
