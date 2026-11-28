@@ -5,10 +5,10 @@
   var IMG = window.CERT_IMG || {};
   var LI = "https://linkedin.com/in/gamal-emad-619768299";
   var ITEMS = [
-    { id: "depi", mark: "DEPI", tone: "#0E7A44", img: null, href: LI,
+    { id: "depi", mark: "DEPI", tone: "#0E7A44", img: IMG.dep, href: LI,
       name: { en: "Flutter Development Track", ar: "مسار تطوير Flutter" },
       issuer: { en: "Digital Egypt Pioneers Initiative (DEPI)", ar: "مبادرة رواد مصر الرقمية (DEPI)" },
-      meta: { en: "Completed", ar: "مكتمل" } },
+      meta: { en: "Completed · Nov 2025 – Jul 2026", ar: "مكتمل · نوفمبر 2025 – يوليو 2026" } },
     { id: "nti", mark: "NTI", tone: "#1D4E89", img: IMG.nti,
       name: { en: "Mobile App Development", ar: "تطوير تطبيقات الموبايل" },
       issuer: { en: "National Telecommunication Institute (NTI) · Digital Egypt Youth", ar: "المعهد القومي للاتصالات (NTI) · شباب مصر الرقمية" },
