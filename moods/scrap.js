@@ -11,10 +11,10 @@
     const C = S.content, t = S.t, e = S.esc, L = (o) => o[S.lang] || o.en;
     const rot = (i, k = 2.2) => ((i * 37) % 7 - 3) * k / 3;
     const proj = S.projects.map((p, i) => {
-      const shots = p.screens.slice(0, 3).map((k, j) => `<figure class="sb-pol sb-pol--s" style="--r:${[-6, 3, -2][j]}deg"><i class="sb-tape"></i><img src="${e(S.screens[k])}" alt="${e(p.name.en)} screen" loading="lazy"></figure>`).join("");
+      const shots = p.screens.slice(0, 4).map((k, j) => `<figure class="sb-pol sb-pol--s" style="--r:${[-6, 3, -2, 5][j]}deg"><i class="sb-tape"></i><img src="${e(S.screens[k])}" alt="${e(p.name.en)} screen" loading="lazy"></figure>`).join("");
       return `<article class="sb-page sb-drop" style="--r:${i % 2 ? 1.2 : -1.2}deg">
         <i class="sb-tape sb-tape--l"></i><i class="sb-tape sb-tape--r"></i>
-        <div class="sb-page__shots">${shots}</div>
+        <div class="sb-page__shots${p.screens.length > 3 ? " sb-page__shots--4" : ""}">${shots}</div>
         <div class="sb-page__body">
           <span class="sb-label">${e(L(p.tag))}</span>
           <h3 class="sb-page__name">${e(L(p.name))}</h3>
