@@ -263,7 +263,7 @@
     nav.classList.toggle("is-scrolled", s.scroll() > 10);
     nav.classList.toggle("is-hidden", s.direction === 1 && s.scroll() > 500);
   } });
-  ["projects", "experience", "skills", "about", "contact"].forEach((id) => {
+  ["projects", "experience", "certs", "skills", "about", "contact"].forEach((id) => {
     ScrollTrigger.create({ trigger: "#" + id, start: "top 50%", end: "bottom 50%", onToggle: (s) => {
       if (s.isActive) navLinks.forEach((a) => a.classList.toggle("is-current", a.getAttribute("href") === "#" + id));
     } });
