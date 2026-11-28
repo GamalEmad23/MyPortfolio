@@ -43,7 +43,7 @@
       <div class="sb-mast">
         <span class="sb-year">2026</span>
         <h1 class="sb-title" aria-label="Portfolio"><span>P</span><span>o</span><span>r</span><span>t</span><span>f</span><span class="sb-o">o</span><span>l</span><span>i</span><span>o</span></h1>
-        <p class="sb-tagline">Flutter <b>✦</b> Clean Architecture <b>✦</b> Supabase</p>
+        <p class="sb-tagline">Flutter <b>✦</b> Clean Architecture <b>✦</b> Firebase</p>
         <i class="sb-doodle sb-doodle--a">${STAR}</i><i class="sb-doodle sb-doodle--b">${SPARK}</i><i class="sb-doodle sb-doodle--c">${STAR}</i>
       </div>
     </header>
@@ -125,7 +125,7 @@
             <a class="sb-ticket sb-ticket--wa" href="${e(C.contact.whatsapp.href)}" target="_blank" rel="noopener">WhatsApp · ${e(C.contact.whatsapp.label)}</a>
             ${C.contact.links.map((l) => `<a class="sb-ticket sb-ticket--alt" href="${e(l.href)}" target="_blank" rel="noopener">${e(l.label)}</a>`).join("")}
           </div>
-          <i class="sb-postmark">MANSOURA<br>EGYPT</i>
+          <i class="sb-postmark">FLUTTER<br>EGYPT</i>
         </div>
         <p class="sb-foot">© 2026 ${e(C.name)} · ${S.lang === "ar" ? "متعمل بالإيد" : "made by hand, with code"}</p>
       </div>
