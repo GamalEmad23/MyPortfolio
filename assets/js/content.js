@@ -51,5 +51,5 @@ window.CONTENT = {
     email: "gamalemad.dev@gmail.com", whatsapp: { href: "https://wa.me/201019649483", label: "+20 101 964 9483" },
     links: [{ label: "LinkedIn ↗", href: "https://linkedin.com/in/gamal-emad-619768299" }, { label: "GitHub ↗", href: "https://github.com/GamalEmad23" }]
   },
-  nav: [["projects", "nav.projects"], ["experience", "nav.experience"], ["skills", "nav.skills"], ["about", "nav.about"], ["contact", "nav.contact"]]
+  nav: [["projects", "nav.projects"], ["experience", "nav.experience"], ["certs", "nav.certs"], ["skills", "nav.skills"], ["about", "nav.about"], ["contact", "nav.contact"]]
 };
