@@ -335,3 +335,6 @@ html.in-mood body > :not(#mood, .hr, .hr-scan, .cv-modal, script) { display: non
 #mood { min-height: 100vh; }
 .hr__term .err { color: #FF7A7A; }
 .about__img{background:linear-gradient(160deg,#EAF0FF,#D9E2FD);object-fit:cover;object-position:50% 0}
+
+/* real app screenshots: 720x1484 */
+.project__phones--ecocycle .device__screens, .project__phones--ecocycle .device img, .project__phones--ml .device__screens, .project__phones--ml .device img { aspect-ratio: 9 / 18.55; }
