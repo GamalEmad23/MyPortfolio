@@ -54,10 +54,12 @@
     $("#projectList").innerHTML = window.PROJECTS.map((p) => {
       const img = (k, on) => `<img class="${on ? "is-on" : ""}" src="${esc(window.SCREENS[k])}" alt="${esc(p.name.en)} screen" loading="lazy" width="540" height="1200">`;
       const sc = p.screens;
+      const mid = sc.length > 3 ? sc.slice(1, -1) : sc;
+      const onIdx = sc.length > 3 ? 0 : 1;
       const devices = sc.length === 1
         ? `<div class="device" data-depth="1"><div class="device__screens">${img(sc[0], true)}</div></div>`
         : `<div class="device" data-depth=".6"><div class="device__screens">${img(sc[0], true)}</div></div>`
-          + `<div class="device device--live" data-depth="1.2"><div class="device__screens">${sc.map((k, i) => img(k, i === 1)).join("")}</div></div>`
+          + `<div class="device device--live" data-depth="1.2"><div class="device__screens">${mid.map((k, i) => img(k, i === onIdx)).join("")}</div></div>`
           + `<div class="device" data-depth=".6"><div class="device__screens">${img(sc[sc.length - 1], true)}</div></div>`;
       const metrics = p.metrics.length ? `<div class="metrics">${p.metrics.map((m) => `<div><b>${esc(m.v)}</b><span>${esc(m.l[lang])}</span></div>`).join("")}</div>` : "";
       const name = p.name[lang];
@@ -120,7 +122,7 @@
       const S = window.SCREENS;
       scene3d = window.HeroScene.create($("#sceneStage"), {
         photo: window.PHOTO,
-        screens: [S["eco-splash"], S["eco-home"], S["eco-stats"]],
+        screens: [S["eco-splash"], S["eco-home"], S["eco-recycling"], S["eco-stats"]],
         tip: $("#sceneTip"), reduced,
         label: (k) => tr("tip." + k)
       });
